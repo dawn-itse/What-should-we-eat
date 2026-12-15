@@ -1,0 +1,1999 @@
+/* ==========================================================================
+   1. HOME SCREEN: FLOATING FOOD ILLUSTRATIONS & WEATHER CONTEXT
+   ========================================================================== */
+.home-hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 8px 24px;
+  animation: fadeIn 0.35s ease;
+}
+
+.food-illustration-stage {
+  position: relative;
+  width: 280px;
+  height: 210px;
+  margin: 6px auto 18px;
+}
+
+.food-item-art {
+  position: absolute;
+  display: flex;
+   flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.food-item-art:hover {
+  transform: scale(1.08) translateY(-4px);
+}
+
+.food-item-art.center-pho {
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.food-item-art.top-left-banhmi {
+  left: 8px;
+  top: 10px;
+  animation: floatSlow 4.5s ease-in-out 0.4s infinite;
+}
+
+.food-item-art.top-right-coffee {
+  right: 14px;
+  top: 4px;
+  animation: floatSlow 3.8s ease-in-out 0.8s infinite;
+}
+
+.food-item-art.bottom-left-com {
+  left: 4px;
+  bottom: 8px;
+  animation: floatSlow 4.2s ease-in-out 1.1s infinite;
+}
+
+.food-item-art.bottom-right-bobatea {
+  right: 10px;
+  bottom: 4px;
+  animation: floatSlow 4.6s ease-in-out 0.2s infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.food-item-art.center-pho {
+  animation-name: floatCenter;
+}
+@keyframes floatCenter {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-6px); }
+}
+
+.hero-question-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  max-width: 320px;
+  margin-bottom: 14px;
+}
+
+.weather-badge-line {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.weather-context-quote {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-primary);
+  max-width: 340px;
+  opacity: 0.9;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.weather-context-quote:hover {
+  background: rgba(200, 64, 25, 0.06);
+}
+
+/* ==========================================================================
+   2. CONVERSATIONAL STREAM (CHAT BUBBLES & SLOT FILLING CHIPS)
+   ========================================================================== */
+.chat-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: slideUpFade 0.25s ease forwards;
+}
+
+.chat-row.user {
+  justify-content: flex-end;
+}
+
+.bot-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #E85222 0%, #C83B12 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  box-shadow: 0 2px 6px rgba(200, 64, 25, 0.25);
+}
+
+.bot-bubble-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 85%;
+}
+
+.bot-bubble {
+  background: var(--bg-surface);
+  border-radius: 18px 18px 18px 6px;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+
+.user-bubble {
+  background: var(--bg-user-bubble);
+  border-radius: 18px 18px 6px 18px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  max-width: 78%;
+}
+
+/* ==========================================================================
+   4. RESULTS HEADER, VIEW SWITCHER & SORT CHIPS (Screen 8)
+   ========================================================================== */
+.results-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+  animation: slideUpFade 0.3s ease;
+}
+
+.discovery-status {
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+.query-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+.query-dish-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #F5E6D8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.query-summary-text h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.query-summary-text p {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Segmented Toggle: Danh sách | Bản đồ */
+.view-mode-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #F3E5D8;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  gap: 4px;
+}
+
+.btn-view-tab {
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-view-tab.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Sort Chips Row (Đề xuất, Gần -> xa, Đánh giá, Giá) */
+.sort-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.sort-chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.btn-sort-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-sort-chip.active {
+  background: #FCEEE6;
+  border-color: #D47A55;
+  color: #8C2D0F;
+}
+
+/* ==========================================================================
+   5. HERO BEST-MATCH RESTAURANT CARD (Screens 6, 7, 8)
+   ========================================================================== */
+.hero-restaurant-card {
+  background: var(--bg-surface);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+/* Mini Route Map Header inside Card */
+.card-minimap-header {
+  position: relative;
+  height: 132px;
+  background: #EDE5D8;
+  overflow: hidden;
+}
+
+.live-minimap-slot > p {
+  padding: 12px;
+  font-size: 0.85rem;
+}
+
+.live-minimap-slot,
+.live-map-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.card-minimap-header {
+  height: 162px;
+}
+
+.map-pin-marker.is-maplibre-pin {
+  position: relative;
+  transform: none;
+}
+
+.map-pin-marker.is-maplibre-pin:hover,
+.map-pin-marker.is-maplibre-pin.selected {
+  transform: scale(1.06);
+}
+
+.mgd-origin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2563EB;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.25), 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.mgd-dest-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #D95D24;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 999px;
+  padding: 3px 9px 3px 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.mgd-dest-pin-label {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.directions-live-map {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 4px 0 6px;
+  border: 1px solid var(--border-light);
+  background: #EDE5D8;
+}
+
+.directions-route-box {
+  padding: 16px;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.directions-place-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.directions-departure {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.directions-summary {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(217, 84, 30, 0.08);
+  border: 1px solid rgba(217, 84, 30, 0.22);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.directions-steps {
+  list-style: none;
+  counter-reset: route-step;
+  margin: 0;
+  padding: 0 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 215px;
+  overflow-y: auto;
+}
+
+.directions-steps li {
+  counter-increment: route-step;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.03);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.directions-steps li::before {
+  content: counter(route-step);
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(217, 84, 30, 0.14);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.directions-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.btn-directions-gmaps,
+.btn-directions-gmaps:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #E8622C 0%, #C2410C 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 16px rgba(217, 84, 30, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-directions-gmaps:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(217, 84, 30, 0.36);
+}
+
+.btn-directions-gmaps:active {
+  transform: translateY(0);
+}
+
+.minimap-travel-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.minimap-top-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+
+.btn-circle-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.btn-circle-icon:hover {
+  transform: scale(1.06);
+}
+
+.btn-circle-icon.favorited {
+  color: #E11D48;
+}
+
+.minimap-dish-sticker {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  width: 78px;
+  height: 78px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+  animation: floatDishSticker 3.4s ease-in-out infinite;
+}
+
+.minimap-dish-sticker::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 18%;
+  width: 64%;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 72%);
+  animation: floatDishShadow 3.4s ease-in-out infinite;
+}
+
+@keyframes floatDishSticker {
+  0%, 100% {
+    transform: translateY(0) rotate(-2.5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) rotate(3deg) scale(1.05);
+  }
+}
+
+@keyframes floatDishShadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(0.75);
+    opacity: 0.45;
+  }
+}
+
+/* Card Body */
+.hero-card-body {
+  padding: 14px 16px 16px;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--verified-bg);
+  color: var(--verified-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.unverified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.restaurant-title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.015em;
+}
+
+.restaurant-meta-line {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.open-status-green {
+  color: var(--verified-text);
+  font-weight: 700;
+}
+
+.restaurant-address-line {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+/* Price & Leftover Budget Row ("từ 45k" + "dư 5k") */
+.price-budget-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.price-tag-main {
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 5px 13px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  box-shadow: 0 3px 8px rgba(200, 64, 25, 0.25);
+}
+
+.price-tag-main strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.budget-leftover-pill {
+  background: var(--budget-leftover-bg);
+  color: var(--budget-leftover-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Rating & Featured Review Quote */
+.rating-summary-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+  cursor: pointer;
+}
+
+.rating-summary-line strong {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.featured-review-quote {
+  border-left: 3px solid #F59E0B;
+  padding-left: 10px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.featured-review-quote .quote-author {
+  font-style: normal;
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+}
+
+/* Matched Menu Dish Chips ("Phở bò chín 45k", "Phở bò tái 50k") */
+.matched-dishes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.dish-price-chip {
+  background: #FDF1E8;
+  border: 1px solid #F3D9C6;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dish-price-chip strong {
+  color: var(--primary);
+  font-weight: 800;
+  margin-left: 3px;
+}
+
+/* Card CTA Buttons ("Chỉ đường", "Menu", "+ Đánh giá") */
+.card-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.btn-cta-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #F2DEC4;
+  background: #FFF6E0;
+  color: #7A4B12;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.btn-cta-secondary:hover {
+  background: #FCEBC2;
+}
+
+/* ==========================================================================
+   6. SECONDARY NEARBY RESTAURANTS ("Quán khác gần đây" - Screen 6)
+   ========================================================================== */
+.nearby-others-section {
+  margin-top: 6px;
+}
+
+.nearby-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.nearby-section-header h4 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.btn-link-orange {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nearby-carousel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.nearby-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.nearby-mini-card {
+  min-width: 245px;
+  max-width: 260px;
+  background: var(--bg-surface);
+  border-radius: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.nearby-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
+}
+
+.mini-card-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #F9EDE2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mini-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.comparison-tag {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.mini-card-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.mini-card-sub {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+
+.btn-expand-more-places {
+  width: 100%;
+  margin-top: 8px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid #F0D9C5;
+  background: #FBE9D8;
+  color: #9A3313;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.btn-expand-more-places:hover {
+  background: #F6DEC6;
+}
+
+/* ==========================================================================
+   7. INTERACTIVE FULL MAP VIEW (When "Bản đồ" Tab is Selected)
+   ========================================================================== */
+.interactive-map-box {
+  position: relative;
+  height: 360px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  background: #EAE2D6;
+}
+
+.map-pin-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-surface);
+  border: 2px solid var(--primary);
+  border-radius: 99px;
+  padding: 4px 9px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+  z-index: 4;
+}
+
+.map-pin-marker:hover,
+.map-pin-marker.selected {
+  background: var(--primary);
+  color: #FFFFFF;
+  transform: translate(-50%, -108%) scale(1.08);
+  z-index: 10;
+}
+
+/* ==========================================================================
+   8. FEEDBACK & REPORT MODAL STYLES
+   ========================================================================== */
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.feedback-card-item {
+  padding: 12px;
+  border-radius: 14px;
+  background: #FAF5F0;
+  border: 1px solid var(--border-light);
+}
+
+.feedback-form-box {
+  background: #FDF8F4;
+  border: 1px solid var(--border-chip);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.geo-address-options:not(:empty) {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+}
+
+.geo-address-option {
+  cursor: pointer;
+  text-align: left;
+}
+
+.form-input-field, .form-textarea-field {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-chip);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  outline: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   9. SHARED ADDITIONS (results top row, badges, price blocks, explorer)
+   Mobile defaults — desktop overrides live in desktop.css
+   ========================================================================== */
+.results-top-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-sort-chip svg {
+  flex-shrink: 0;
+}
+
+.hero-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.hero-badges-row .verified-badge,
+.hero-badges-row .unverified-badge {
+  margin-bottom: 0;
+}
+
+.recommend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+/* Price block on the right of nearby cards (shown on desktop list) */
+.mini-card-price {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.mini-card-price .price-main {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.mini-card-price .price-from,
+.explorer-price .price-from {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 3px;
+}
+
+.mini-card-price .price-leftover {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--budget-leftover-text);
+}
+
+/* Map view side list is desktop-only */
+.map-side-list {
+  display: none;
+}
+
+/* Header extras */
+.header-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-light);
+}
+
+.btn-soa-toggle,
+.dock-input-icon {
+  display: none;
+}
+
+.soa-panel-close {
+  display: none;
+  margin-left: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Places Explorer ("Quán quanh bạn") — full overlay inside app shell on mobile
+   -------------------------------------------------------------------------- */
+.places-explorer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-cream);
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease;
+}
+
+.places-explorer.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.explorer-header {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.explorer-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.explorer-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.explorer-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.explorer-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.explorer-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.explorer-detail-pane {
+  display: none;
+}
+
+.explorer-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease;
+}
+
+.explorer-card.active {
+  border-color: var(--primary-border);
+}
+
+.explorer-card-head {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.explorer-card-info {
+  min-width: 0;
+}
+
+.explorer-card-info h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+
+.explorer-card-info .restaurant-address-line {
+  margin-bottom: 0;
+}
+
+.explorer-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.explorer-price-row .verified-badge,
+.explorer-price-row .unverified-badge {
+  margin-bottom: 0;
+}
+
+.explorer-price strong {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.explorer-card-icons {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.btn-ghost-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-ghost-icon:hover {
+  background: var(--bg-chip);
+  color: var(--text-primary);
+}
+
+.btn-ghost-icon.favorited {
+  color: #E11D48;
+}
+
+.explorer-card .matched-dishes-row {
+  margin-bottom: 12px;
+}
+
+.pane-placeholder {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.pane-placeholder svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary-light);
+}
+
+/* ==========================================================================
+   10. CONTRIBUTION CARD SECTION
+   ========================================================================== */
+.erd-card-section {
+  background: var(--bg-chip);
+  border: 1px solid var(--border-chip);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.erd-section-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   11. SCREENSHOT-FAITHFUL MENU DETAIL PANE & EXPLORER CARD ENHANCEMENTS
+   ========================================================================== */
+.explorer-top-badge-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.explorer-top-badge-line .verified-badge,
+.explorer-top-badge-line .unverified-badge {
+  margin-bottom: 0;
+}
+
+.explorer-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+
+.explorer-title-row h3 {
+  margin-bottom: 0;
+}
+
+.badge-suggest {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.meta-bike-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chosen-before-tag {
+  color: #D97706;
+  font-weight: 700;
+}
+
+.high-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--verified-bg);
+  color: var(--verified-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-left: 4px;
+}
+
+.explorer-rating-block {
+  margin-bottom: 10px;
+}
+
+.explorer-rating-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.explorer-rating-line strong {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.explorer-review-quote {
+  margin-top: 8px;
+  border-left: 2.5px solid #D97706;
+  padding-left: 10px;
+  font-size: 0.81rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-primary);
+  opacity: 0.92;
+}
+
+.explorer-review-quote .quote-author {
+  font-style: normal;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+/* Call Button on Card */
+.btn-cta-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #B7E4C7;
+  background: var(--verified-bg);
+  color: var(--verified-text);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+
+.btn-cta-call:hover {
+  opacity: 0.9;
+}
+
+/* Clean Menu Detail Pane (Right column of "Quán quanh bạn" & Mobile Menu Modal) */
+.clean-menu-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.pane-restaurant-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.28;
+  margin-bottom: 4px;
+  letter-spacing: -0.015em;
+}
+
+.pane-meta-sub {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.pane-active-green {
+  margin-top: 10px;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--verified-text);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pane-clean-menu-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light);
+  margin-bottom: 20px;
+}
+
+.pane-clean-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.pane-dish-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.pane-dish-check {
+  color: var(--verified-text);
+  font-weight: 800;
+}
+
+.pane-dish-price {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.pane-clean-menu-row.is-featured-dish .pane-dish-name {
+  color: var(--verified-text);
+  font-weight: 700;
+}
+
+.pane-clean-menu-row.is-featured-dish .pane-dish-price {
+  color: var(--verified-text);
+}
+
+.pane-cta-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn-cta-call-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #B7E4C7;
+  background: var(--verified-bg);
+  color: var(--verified-text);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+
+.btn-cta-call-phone:hover {
+  opacity: 0.9;
+}
+
+.pane-bottom-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-underlined-muted {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.btn-underlined-muted:hover {
+  color: var(--text-primary);
+}
+
+.links-dot {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   12. PERSONALIZATION PANEL ("Cá nhân hóa" - Matches Screenshots 1:1)
+   ========================================================================== */
+.modal-sheet.is-personalize-sheet {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 88vh;
+}
+
+.personalize-panel-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-height: 86vh;
+}
+
+.personalize-panel-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.personalize-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.personalize-main-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.personalize-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.personalize-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.personalize-block-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.personalize-block-title strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.personalize-hint {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.personalize-chips-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.p-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-chip);
+  background: var(--bg-chip);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.p-pill-chip:hover {
+  background: var(--bg-chip-hover);
+}
+
+.p-pill-chip.selected {
+  background: var(--bg-chip-active);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.p-pill-with-art {
+  padding-left: 12px;
+  padding-right: 16px;
+}
+
+.p-pill-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.p-pill-with-icon svg {
+  flex-shrink: 0;
+}
+
+.personalize-helper-text {
+  margin-top: 9px;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+/* Saved Places ("Quán bạn lưu, quán đã ẩn") */
+.personalize-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.personalize-saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.saved-restaurant-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.saved-heart-pink {
+  color: #FB7185;
+  font-size: 1rem;
+}
+
+.btn-unsave-orange {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #F6A867;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.btn-unsave-orange:hover {
+  opacity: 0.85;
+}
+
+/* Fixed Footer ("Xoá thông tin" | "Lưu") */
+.personalize-panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 14px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.btn-personalize-reset {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-chip);
+  background: var(--bg-chip);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.btn-personalize-reset:hover {
+  background: var(--bg-chip-hover);
+}
+
+.btn-personalize-save {
+  flex: 1;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.btn-personalize-save:hover {
+  background: var(--primary-hover);
+}
+
+
+
+
+
+/* ===== Account session bar ===== */
+.session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-chip);
+  background: var(--bg-chip);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.session-bar.guest {
+  background: #FFF7ED;
+  border-color: #FED7AA;
+  color: #9A3412;
+}
+
+.session-bar-text {
+  flex: 1;
+  min-width: 180px;
+}
+
+.auth-option {
+  flex-basis: 100%;
+}
+
+.auth-option summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.auth-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.auth-form input {
+  margin-top: 4px;
+}
+
+.auth-form button {
+  justify-self: start;
+}
+
+.auth-error {
+  flex-basis: 100%;
+  color: #9A3412;
+}
+
+.feedback-form-box button[disabled],
+#formSubmitContribution button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ===== Toast notice for API results ===== */
+.app-notice-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  max-width: min(92vw, 460px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #1E293B;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 9999;
+}
+
+.app-notice-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.app-notice-toast.error {
+  background: #B91C1C;
+}
+
+.app-notice-toast.success {
+  background: #047857;
+}
+
+/* ==========================================================================
+   14. MORE ACTIONS DARK POPOVER MENU ("⋯" button on Restaurant Cards)
+   ========================================================================== */
+.more-menu-popover {
+  position: fixed;
+  z-index: 9500;
+  min-width: 280px;
+  max-width: min(330px, calc(100vw - 24px));
+  background: #1E1A17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: moreMenuFadeIn 0.14s ease-out;
+}
+
+@keyframes moreMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.more-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.more-menu-item:hover,
+.more-menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.more-menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: #A89F96;
+}
+
+.more-menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.more-menu-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.28;
+}
+
+.more-menu-sub {
+  font-size: 0.81rem;
+  font-weight: 400;
+  color: #A89F96;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   15. END-OF-LIST "THÊM QUÁN" FOOTER
+   ========================================================================== */
+.list-end-add-place {
+  text-align: center;
+  padding: 20px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.list-end-muted {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.list-end-cta {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.btn-add-place-inline {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #E08222;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.btn-add-place-inline:hover {
+  color: var(--primary);
+}

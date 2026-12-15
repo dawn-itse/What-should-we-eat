@@ -1,0 +1,264 @@
+name: angiday
+
+x-app: &app
+  image: ${ANGIDAY_APP_IMAGE:-angiday-app:local}
+  pull_policy: never
+  init: true
+
+x-service-env: &service-env
+  LISTEN_HOST: 0.0.0.0
+  DATABASE_MODE: mysql
+  MYSQL_HOST: mysql
+  MYSQL_PORT: "3306"
+
+x-service: &service
+  <<: *app
+  depends_on:
+    db-init:
+      condition: service_completed_successfully
+  restart: unless-stopped
+  networks: [app, database]
+
+services:
+  mysql:
+    image: mysql:8.4
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_as_ci"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in backend/.env}
+      MYSQL_ROOT_HOST: "%"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--protocol=tcp", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    restart: unless-stopped
+    networks: [database]
+
+  db-init:
+    <<: *app
+    pull_policy: build
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+      args:
+        UPLOAD_DIR: ${UPLOAD_DIR:-/app/uploads}
+    command: ["node", "database/init.js"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in backend/.env}
+      AUTH_MYSQL_PASSWORD: ${AUTH_MYSQL_PASSWORD:?Set AUTH_MYSQL_PASSWORD in backend/.env}
+      WEATHER_MYSQL_PASSWORD: ${WEATHER_MYSQL_PASSWORD:?Set WEATHER_MYSQL_PASSWORD in backend/.env}
+      NLP_MYSQL_PASSWORD: ${NLP_MYSQL_PASSWORD:?Set NLP_MYSQL_PASSWORD in backend/.env}
+      SEARCH_MYSQL_PASSWORD: ${SEARCH_MYSQL_PASSWORD:?Set SEARCH_MYSQL_PASSWORD in backend/.env}
+      GEO_MYSQL_PASSWORD: ${GEO_MYSQL_PASSWORD:?Set GEO_MYSQL_PASSWORD in backend/.env}
+      FEEDBACK_MYSQL_PASSWORD: ${FEEDBACK_MYSQL_PASSWORD:?Set FEEDBACK_MYSQL_PASSWORD in backend/.env}
+      PREFERENCE_MYSQL_PASSWORD: ${PREFERENCE_MYSQL_PASSWORD:?Set PREFERENCE_MYSQL_PASSWORD in backend/.env}
+    networks: [database]
+
+  weather:
+    <<: *service
+    command: ["node", "services/context-weather-service/src/index.js"]
+    environment:
+      <<: *service-env
+      WEATHER_MYSQL_PASSWORD: ${WEATHER_MYSQL_PASSWORD:?Set WEATHER_MYSQL_PASSWORD in backend/.env}
+      METEOSOURCE_API_KEY: ${METEOSOURCE_API_KEY:-}
+      METEOSOURCE_DAILY_LIMIT: ${METEOSOURCE_DAILY_LIMIT:-0}
+      METEOSOURCE_COST_PER_CALL: ${METEOSOURCE_COST_PER_CALL:-0}
+
+  nlp:
+    <<: *service
+    command: ["node", "services/nlp-conversation-service/src/index.js"]
+    environment:
+      <<: *service-env
+      NLP_MYSQL_PASSWORD: ${NLP_MYSQL_PASSWORD:?Set NLP_MYSQL_PASSWORD in backend/.env}
+
+  search:
+    <<: *service
+    command: ["node", "services/restaurant-search-service/src/index.js"]
+    environment:
+      <<: *service-env
+      SEARCH_MYSQL_PASSWORD: ${SEARCH_MYSQL_PASSWORD:?Set SEARCH_MYSQL_PASSWORD in backend/.env}
+      GEO_SERVICE_URL: http://geo:4004
+      REVIEW_SERVICE_URL: http://feedback:4005
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:-http://auth:4007}
+      UPLOAD_DIR: ${UPLOAD_DIR:-/app/uploads}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?Set INTERNAL_API_TOKEN in backend/.env}
+    volumes:
+      - search-uploads:${UPLOAD_DIR:-/app/uploads}
+
+  geo:
+    <<: *service
+    command: ["node", "services/routing-geo-service/src/index.js"]
+    environment:
+      <<: *service-env
+      GEO_MYSQL_PASSWORD: ${GEO_MYSQL_PASSWORD:?Set GEO_MYSQL_PASSWORD in backend/.env}
+      GOONG_API_KEY: ${GOONG_API_KEY:-}
+      GOONG_MAPTILES_KEY: ${GOONG_MAPTILES_KEY:-}
+      GOONG_DAILY_LIMIT: ${GOONG_DAILY_LIMIT:-0}
+      GOONG_COST_PER_CALL: ${GOONG_COST_PER_CALL:-0}
+      GOONG_CACHE_ENABLED: ${GOONG_CACHE_ENABLED:-true}
+      GEO_INTERNAL_API_TOKEN: ${GEO_INTERNAL_API_TOKEN:?Set GEO_INTERNAL_API_TOKEN in backend/.env}
+
+  feedback:
+    <<: *service
+    command: ["node", "services/feedback-review-service/src/index.js"]
+    environment:
+      <<: *service-env
+      FEEDBACK_MYSQL_PASSWORD: ${FEEDBACK_MYSQL_PASSWORD:?Set FEEDBACK_MYSQL_PASSWORD in backend/.env}
+      AUTH_SERVICE_URL: http://auth:4007
+      AUTH_INTERNAL_API_TOKEN: ${AUTH_INTERNAL_API_TOKEN:?Set AUTH_INTERNAL_API_TOKEN in backend/.env}
+      CATALOG_SERVICE_URL: http://search:4003
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?Set INTERNAL_API_TOKEN in backend/.env}
+      UPSTREAM_FALLBACK: none
+
+  preference:
+    <<: *service
+    command: ["node", "services/user-preference-service/src/index.js"]
+    environment:
+      <<: *service-env
+      PREFERENCE_MYSQL_PASSWORD: ${PREFERENCE_MYSQL_PASSWORD:?Set PREFERENCE_MYSQL_PASSWORD in backend/.env}
+      AUTH_SERVICE_URL: http://auth:4007
+      CATALOG_SERVICE_URL: http://search:4003
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?Set INTERNAL_API_TOKEN in backend/.env}
+
+  auth:
+    <<: *service
+    command: ["node", "services/auth-service/src/index.js"]
+    environment:
+      <<: *service-env
+      AUTH_MYSQL_PASSWORD: ${AUTH_MYSQL_PASSWORD:?Set AUTH_MYSQL_PASSWORD in backend/.env}
+      AUTH_INTERNAL_API_TOKEN: ${AUTH_INTERNAL_API_TOKEN:?Set AUTH_INTERNAL_API_TOKEN in backend/.env}
+      AUTH_COOKIE_SECURE: '${AUTH_COOKIE_SECURE:-0}'
+
+  gateway:
+    <<: *app
+    command: ["node", "api-gateway/src/index.js"]
+    depends_on:
+      weather:
+        condition: service_started
+      nlp:
+        condition: service_started
+      search:
+        condition: service_started
+      geo:
+        condition: service_started
+      feedback:
+        condition: service_started
+      preference:
+        condition: service_started
+      auth:
+        condition: service_started
+    environment:
+      LISTEN_HOST: 0.0.0.0
+      GATEWAY_PORT: "4000"
+      WEATHER_SERVICE_URL: http://weather:4001
+      NLP_SERVICE_URL: http://nlp:4002
+      CATALOG_SERVICE_URL: http://search:4003
+      GEO_SERVICE_URL: http://geo:4004
+      FEEDBACK_SERVICE_URL: http://feedback:4005
+      PREFERENCE_SERVICE_URL: http://preference:4006
+      AUTH_SERVICE_URL: http://auth:4007
+      GRAFANA_SERVICE_URL: http://grafana:3000
+      PROMETHEUS_SERVICE_URL: http://prometheus:9090
+      NGROK_INSPECT_URL: http://ngrok:4040
+      AUTH_COOKIE_SECURE: '${AUTH_COOKIE_SECURE:-0}'
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?Set INTERNAL_API_TOKEN in backend/.env}
+      GEO_INTERNAL_API_TOKEN: ${GEO_INTERNAL_API_TOKEN:?Set GEO_INTERNAL_API_TOKEN in backend/.env}
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-4000}:4000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/gateway/health').then(r=>r.json()).then(r=>{if(r.data?.status!=='UP')process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 5s
+      timeout: 7s
+      retries: 12
+    restart: unless-stopped
+    networks: [app]
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    profiles: [ngrok]
+    command: ["start", "--config=/etc/ngrok/ngrok.yml", "angiday-app"]
+    volumes:
+      - ../monitoring/ngrok/ngrok.yml:/etc/ngrok/ngrok.yml:ro
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    ports:
+      - "127.0.0.1:${NGROK_INSPECT_PORT:-4040}:4040"
+    depends_on:
+      gateway:
+        condition: service_healthy
+      grafana:
+        condition: service_healthy
+      prometheus:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [app]
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+      - "--web.external-url=/prometheus"
+      - "--web.route-prefix=/prometheus"
+      - "--web.enable-lifecycle"
+    volumes:
+      - ../monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    depends_on:
+      gateway:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9090/prometheus/-/healthy || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks: [app]
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin123}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: "%(protocol)s://%(domain)s/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/angiday-soa-overview.json
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/grafana/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks: [app]
+
+networks:
+  app:
+  database:
+    internal: true
+
+volumes:
+  search-uploads:
+  mysql-data:
+  prometheus-data:
+  grafana-data:

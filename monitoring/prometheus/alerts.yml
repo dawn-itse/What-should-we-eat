@@ -1,0 +1,83 @@
+groups:
+  - name: angiday-soa-alerts
+    rules:
+      - alert: ServiceDown
+        expr: up{job!~"prometheus|ngrok"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ $labels.job }} is DOWN"
+          description: "Target {{ $labels.instance }} ({{ $labels.job }}) has been unreachable for more than 30 seconds."
+
+      - alert: HighHttp5xxErrorRate
+        expr: |
+          (
+            sum by (service) (rate(http_requests_total{status_code=~"5.."}[2m]))
+            /
+            clamp_min(sum by (service) (rate(http_requests_total[2m])), 0.001)
+          ) > 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} is returning more than 5% HTTP 5xx responses over the last 2 minutes."
+
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (service, le) (rate(http_request_duration_seconds_bucket[5m]))
+          ) > 1.0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 latency on {{ $labels.service }}"
+          description: "95th percentile HTTP latency on {{ $labels.service }} exceeded 1 second."
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes / 1024 / 1024 > 512
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} RSS memory exceeded 512 MB."
+
+  - name: angiday-external-api-cost
+    rules:
+      - alert: ExternalApiQuotaNearLimit
+        expr: (external_api_calls_today / external_api_daily_limit >= 0.8) and (external_api_daily_limit > 0)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.provider }} has used at least 80% of its daily request limit"
+
+      - alert: ExternalApiQuotaBlocked
+        expr: sum by (provider) (increase(external_api_requests_total{outcome="quota_blocked"}[5m])) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.provider }} requests were blocked by the daily limit"
+
+      - alert: ExternalApiTrafficSpike
+        expr: sum by (provider) (rate(external_api_requests_total{outcome=~"upstream_ok|upstream_error"}[5m])) * 60 > 30
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.provider }} exceeds 30 upstream requests per minute"
+
+      - alert: ExternalApiHighErrorRate
+        expr: |
+          sum by (provider) (rate(external_api_requests_total{outcome="upstream_error"}[10m]))
+          /
+          sum by (provider) (rate(external_api_requests_total{outcome=~"upstream_ok|upstream_error"}[10m])) > 0.3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.provider }} upstream requests have an error rate above 30%"

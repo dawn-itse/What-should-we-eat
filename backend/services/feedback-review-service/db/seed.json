@@ -1,0 +1,52 @@
+{
+  "priceReports": [
+    {
+      "price_report_id": "50000000-0000-4000-8000-000000000001",
+      "menu_item_id": "30000000-0000-4000-8000-000000000001",
+      "price_assertion_id": "40000000-0000-4000-8000-000000000001",
+      "submitted_by": "00000000-0000-4000-8000-000000000003",
+      "report_type": "WRONG_PRICE",
+      "observed_price": 48000,
+      "comment": "Quán mới tăng giá Phở bò chín lên 48k, giá hiển thị 45k bị cũ",
+      "evidence_uri": "https://img.angiday.vn/evidence/phobo158-menu.jpg",
+      "moderation_status": "PENDING",
+      "reviewed_by": null,
+      "review_note": null,
+      "submitted_at": "2024-04-12T07:35:00.000Z",
+      "reviewed_at": null,
+      "restaurant_id": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "price_report_id": "50000000-0000-4000-8000-000000000021",
+      "menu_item_id": "30000000-0000-4000-8000-000000000021",
+      "price_assertion_id": "40000000-0000-4000-8000-000000000021",
+      "submitted_by": "00000000-0000-4000-8000-000000000004",
+      "report_type": "WRONG_PRICE",
+      "observed_price": 45000,
+      "comment": "Bát phở tái chín hiện tại 45k, giá 40k bị sai",
+      "evidence_uri": null,
+      "moderation_status": "PENDING",
+      "reviewed_by": null,
+      "review_note": null,
+      "submitted_at": "2024-03-05T07:15:00.000Z",
+      "reviewed_at": null,
+      "restaurant_id": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "price_report_id": "50000000-0000-4000-8000-000000000022",
+      "menu_item_id": "30000000-0000-4000-8000-000000000006",
+      "price_assertion_id": null,
+      "submitted_by": "00000000-0000-4000-8000-000000000002",
+      "report_type": "MISSING_PRICE",
+      "observed_price": 10000,
+      "comment": "Trứng gà ta chần gọi thêm giá 10k/quả",
+      "evidence_uri": null,
+      "moderation_status": "PENDING",
+      "reviewed_by": null,
+      "review_note": null,
+      "submitted_at": "2024-04-14T08:00:00.000Z",
+      "reviewed_at": null,
+      "restaurant_id": "20000000-0000-4000-8000-000000000001"
+    }
+  ]
+}

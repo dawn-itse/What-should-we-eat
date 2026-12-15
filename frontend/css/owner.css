@@ -1,0 +1,226 @@
+.owner-panel,
+.owner-box,
+[data-owned-restaurant],
+[data-owner-content] {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.owner-box {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.owner-box label,
+.owner-panel label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.owner-restaurant-picker {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.owner-restaurant-popup {
+  position: absolute;
+  z-index: 2;
+  inset: calc(100% + 4px) 0 auto;
+  max-height: min(14rem, 35vh);
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 15%);
+}
+
+.owner-restaurant-popup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owner-restaurant-popup [role="option"],
+.owner-restaurant-popup [role="status"] {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+
+.owner-restaurant-popup [role="option"] {
+  cursor: pointer;
+}
+
+.owner-restaurant-popup [role="option"]:hover,
+.owner-restaurant-popup [aria-selected="true"] {
+  background: var(--border-light);
+}
+
+.owner-restaurant-popup [role="status"]:empty {
+  display: none;
+}
+
+.owner-box fieldset,
+[data-operational-form] fieldset {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 8px;
+  min-inline-size: 0;
+}
+
+.owner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.owner-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 8px;
+}
+
+.owner-secondary-button {
+  border: 1px solid var(--border, #d5dee9);
+  border-radius: 8px;
+  padding: 7px 11px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.owner-secondary-button[aria-pressed="true"] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+.owner-danger-button {
+  color: #a92922;
+}
+
+.owner-documents summary,
+.owner-box summary {
+  cursor: pointer;
+}
+
+.owner-document {
+  margin: 8px 0 0;
+  min-width: 0;
+}
+
+.owner-document-frame {
+  display: grid;
+  place-items: center;
+  margin: 5px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e2e8f0;
+  min-height: 64px;
+}
+
+.owner-document-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 380px;
+  filter: blur(20px);
+}
+
+.owner-document.is-revealed img {
+  filter: none;
+}
+
+[data-owner-message]:empty {
+  display: none;
+}
+
+[data-contribution-fields][hidden], [data-proposed-hours][hidden], .visit-actions [hidden] {
+  display: none;
+}
+
+.visit-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.visit-actions [data-visit-message]:empty {
+  display: none;
+}
+
+.search-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: .85rem;
+}
+
+.search-pagination button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.owner-activity-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.owner-activity-totals div {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.owner-activity-totals dd {
+  margin: 2px 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.owner-arrivals {
+  margin: 0;
+}
+
+.owner-arrivals-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: .8rem;
+}
+
+.owner-arrivals-track {
+  height: 92px;
+  padding-top: 16px;
+  border-bottom: 1px solid var(--border, #d5dee9);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.owner-arrivals-fill {
+  position: relative;
+  width: min(60%, 48px);
+  border-radius: 4px 4px 0 0;
+  background: #287768;
+}
+
+.owner-arrivals-fill span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+}

@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+!shared/
+!shared/**
+**/node_modules
+**/.env
+**/.env.*
+**/.git
+**/test

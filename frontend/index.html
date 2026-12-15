@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ăn Gì Đây - Gợi ý món ăn sáng theo ngân sách, vị trí & feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/desktop.css" />
+  <link rel="stylesheet" href="./css/owner.css" />
+</head>
+<body>
+  <div class="workspace-layout">
+    <!-- ==================== MOBILE APP SHELL ==================== -->
+    <div class="app-shell">
+      <!-- Top App Header -->
+      <header class="app-header">
+        <div class="brand-group" id="brandHomeBtn" title="Về màn hình chính">
+          <div class="brand-logo">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <span class="brand-title">Ăn Gì Đây</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-pill-header" id="btnNewSearchHeader" style="display: none;">
+            <span>+ Tìm mới</span>
+          </button>
+          <button class="btn-pill-header" id="btnPersonalizeHeader">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span>Cá nhân hóa</span>
+            <span class="header-dot" aria-hidden="true"></span>
+          </button>
+          <button class="btn-pill-header" id="btnAuthHeader" type="button" title="Đăng nhập hoặc tạo tài khoản">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="authHeaderLabel">Đăng nhập</span>
+          </button>
+          <button class="btn-pill-header btn-soa-toggle" id="btnToggleSoaPanel" title="Mở nhật ký yêu cầu API">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>SOA Trace</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Viewport (Home / Chat / Radar / Results) -->
+      <main class="app-main" id="appMainViewport"></main>
+
+      <!-- Bottom Search & Quick Filter Dock -->
+      <div class="bottom-dock-wrapper">
+        <div class="search-dock-card">
+          <div class="dock-location-line">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="dockFullAddress">Chọn khu vực tìm kiếm</span>
+            <button type="button" class="btn-current-location" id="btnCurrentLocation" title="Dùng vị trí hiện tại" aria-label="Dùng vị trí hiện tại">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2"></path>
+              </svg>
+              <span id="currentLocationButtonLabel">Vị trí hiện tại</span>
+            </button>
+            <span class="location-status" id="locationStatus" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="dock-input-row">
+            <svg class="dock-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="dockSearchInput"
+              class="dock-search-input"
+              placeholder="VD: cà phê sữa"
+              autocomplete="off"
+              aria-label="Tên món ăn hoặc đồ uống"
+              aria-describedby="dishInputNotice"
+              maxlength="100"
+            />
+          </div>
+          <div class="dish-input-notice" id="dishInputNotice" role="status" hidden></div>
+
+          <div class="dock-filters-row">
+            <div class="dock-chips-left">
+              <!-- Location Chip -->
+              <label class="filter-chip filter-select">
+                <svg class="chip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <select id="chipLocationSelect" aria-label="Khu vực tìm kiếm"></select>
+              </label>
+
+              <!-- Budget Chip -->
+              <label class="filter-chip filter-select">
+                <svg class="chip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+                <select id="chipBudgetSelect" aria-label="Ngân sách tối đa mỗi người">
+                  <option value="30000">30k</option>
+                  <option value="40000">40k</option>
+                  <option value="50000" selected>50k</option>
+                  <option value="70000">70k</option>
+                  <option value="100000">100k</option>
+                  <option value="200000">200k</option>
+                </select>
+              </label>
+
+              <!-- Radius Chip -->
+              <label class="filter-chip filter-select">
+                <svg class="chip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+                </svg>
+                <select id="chipRadiusSelect" aria-label="Bán kính tìm kiếm">
+                  <option value="1">1 km</option>
+                  <option value="2" selected>2 km</option>
+                  <option value="3">3 km</option>
+                  <option value="5">5 km</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Submit Search Button -->
+            <button class="btn-submit-search" id="btnSubmitSearch">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Tìm quán</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet Modal (Full Menu, Customer Feedbacks & Personalization) -->
+      <!-- Full Places Explorer ("Quán quanh bạn": list + menu detail pane on desktop) -->
+      <section class="places-explorer" id="placesExplorer" aria-hidden="true" aria-label="Quán quanh điểm tìm"></section>
+
+      <div class="modal-overlay" id="appModalOverlay">
+        <div class="modal-sheet" id="appModalSheet"></div>
+      </div>
+    </div>
+
+    <aside class="soa-side-panel" id="soaSidePanel">
+      <div class="soa-panel-title">
+        <span>Nhật ký yêu cầu API</span>
+        <button type="button" class="btn-close-modal soa-panel-close" id="btnCloseSoaPanel" title="Đóng">✕</button>
+      </div>
+      <div class="service-log-box" id="serviceLogBox"></div>
+    </aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
