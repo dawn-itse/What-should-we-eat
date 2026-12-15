@@ -74,7 +74,7 @@ Mở **Docker Desktop**, sau đó nháy đúp `start-all.bat` (hoặc chạy `.\
 3. Chọn chế độ khởi chạy:
    - **`1` — Localhost (mặc định):** Chạy trên máy cục bộ (`http://localhost:4000/`), cookie HTTP hoạt động trực tiếp trên `localhost`.
    - **`2` — ngrok (Internet HTTPS):** Nhập `NGROK_AUTHTOKEN` lấy từ [ngrok Dashboard](https://dashboard.ngrok.com/get-started/your-authtoken). Script tự bật `AUTH_COOKIE_SECURE=1` và in ra link công khai `https://xxxx.ngrok-free.app`.
-   - API=3Mk5ivQe8uM0wwsOyrmktPpw9YT_3gfUsWs2Hk1Znmhit3T9N
+   - API=
 4. Chọn **`y`** nếu muốn chạy luôn bộ **6 bài test API & cô lập lỗi** sau khi stack khởi động xong.
 
 ### Dừng hệ thống (`shut-down.bat`)
